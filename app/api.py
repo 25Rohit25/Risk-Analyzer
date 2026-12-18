@@ -264,6 +264,7 @@ def create_document(project_id: int, data: DocumentIn, db: Session = Depends(get
 
 @app.post("/api/projects/{project_id}/upload", status_code=201)
 async def upload_document(project_id: int, file: UploadFile = File(...), db: Session = Depends(get_db)):
+    require_project(db, project_id)
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in {".txt", ".md", ".csv", ".pdf"}:
         raise HTTPException(415, "Upload a PDF, TXT, MD, or CSV file")
